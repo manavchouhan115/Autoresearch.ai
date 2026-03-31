@@ -1,8 +1,8 @@
 # Autoresearch.ai
 
-A classic multi-agent intelligent research and report generation pipeline built with **LangGraph**, **Gemini 2.5**, and **Tavily**. 
+A classic multi-agent intelligent research and report generation pipeline built with **LangGraph**, **Groq (Llama-3.3)**, and **Tavily**. 
 
-Autoresearch.ai automatically breaks down complex topics into sub-questions, parallelizes internet sweeps using custom Researcher agents, evaluates its own findings via a Critic agent (requesting more info if knowledge gaps exist), and synthesizes everything into a cleanly structured Markdown report.
+Autoresearch.ai automatically breaks down complex topics into sub-questions, parallelizes internet sweeps using custom Researcher agents, evaluates its own findings via a Critic agent (requesting more info if knowledge gaps exist), and synthesizes everything into a cleanly structured Markdown report, rendered on a beautiful FastAPI web interface.
 
 ## Architecture Pipeline
 - **Planner Agent:** Ingests a top-level query and constructs 3-5 sub-questions.
@@ -29,7 +29,7 @@ Autoresearch.ai automatically breaks down complex topics into sub-questions, par
 ## Configuration
 Create a `.env` file in the root directory and populate it with your API keys:
 ```env
-GEMINI_API_KEY=your_gemini_api_key_here
+GROQ_API_KEY=your_groq_api_key_here
 TAVILY_API_KEY=your_tavily_api_key_here
 ```
 

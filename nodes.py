@@ -1,14 +1,14 @@
 import os
 import asyncio
 from pydantic import BaseModel, Field
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from tools import perform_web_search
 from state import ResearchState, Finding
 
 # Initialize the LLM
-# Note: Ensure you export GEMINI_API_KEY in your .env
-llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
+# Note: Ensure you export GROQ_API_KEY in your .env
+llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
 
 # --- PLANNER NODE ---
 class PlannerOutput(BaseModel):
