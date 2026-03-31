@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autoresearch.ai</title>
+  <!-- Google Fonts: Inter and Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Markdown Parsing Script -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    /* Reset & Base Settings */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #09090b, #18181b);
+      color: #fafafa;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4rem 1.5rem;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Container Glassmorphism */
+    .container {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .header-section {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .header-title {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #a855f7, #ec4899, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      letter-spacing: -0.05em;
+    }
+
+    .header-subtitle {
+      color: #a1a1aa;
+      font-size: 1.125rem;
+      font-weight: 400;
+    }
+
+    /* Card Box (Input + Report) */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Input Controls */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .search-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #d4d4d8;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      font-size: 1.125rem;
+      border-radius: 1rem;
+      outline: none;
+      transition: all 0.2s ease-in-out;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.3);
+    }
+
+    .search-btn {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: white;
+      border: none;
+      padding: 1.125rem 2rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      border-radius: 1rem;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .search-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.5);
+    }
+    
+    .search-btn:active {
+      transform: translateY(1px);
+    }
+
+    .search-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Spinner Animation */
+    .spinner {
+      display: none;
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Markdown Report Output */
+    #report-container {
+      display: none;
+      width: 100%;
+    }
+
+    .markdown-body {
+      color: #e4e4e7;
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+      color: #fff;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 0.5rem;
+    }
+
+    .markdown-body h1 {
+      font-size: 2.25rem;
+      background: linear-gradient(to right, #e879f9, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      border-bottom: none;
+    }
+    
+    .markdown-body h2 { font-size: 1.75rem; }
+    .markdown-body h3 { font-size: 1.35rem; }
+
+    .markdown-body p { margin-bottom: 1.25rem; }
+
+    .markdown-body a {
+      color: #38bdf8;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .markdown-body a:hover {
+      border-bottom-color: #38bdf8;
+    }
+
+    .markdown-body ul, .markdown-body ol {
+      margin-bottom: 1.25rem;
+      padding-left: 1.5rem;
+    }
+    .markdown-body li { margin-bottom: 0.5rem; }
+
+    .markdown-body strong { color: #fff; font-weight: 600; }
+
+    .markdown-body blockquote {
+      border-left: 4px solid #a855f7;
+      padding-left: 1rem;
+      color: #a1a1aa;
+      font-style: italic;
+      margin-bottom: 1.25rem;
+      background: rgba(168, 85, 247, 0.05);
+      padding: 0.5rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Header -->
+    <div class="header-section">
+      <h1 class="header-title">Autoresearch.ai</h1>
+      <p class="header-subtitle">Deploy a swarm of AI agents to autonomously research and synthesize a topic.</p>
+    </div>
+
+    <!-- Input Form Card -->
+    <div class="glass-card">
+      <div class="input-group">
+        <label class="search-label" for="searchQuery">Research Topic</label>
+        <input type="text" id="searchQuery" class="search-input" placeholder="e.g. How does solid state battery tech work?">
+        <button id="searchButton" class="search-btn" onclick="submitQuery()">
+          <span id="btnText">Execute Research Pipeline</span>
+          <div id="loadingSpinner" class="spinner"></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Card -->
+    <div id="report-container" class="glass-card">
+      <div id="reportBox" class="markdown-body">
+        <!-- Rendered markdown goes here -->
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    async function submitQuery() {
+      const queryInput = document.getElementById("searchQuery");
+      const queryText = queryInput.value.trim();
+      
+      if(!queryText) return;
+
+      const submitBtn = document.getElementById("searchButton");
+      const btnText = document.getElementById("btnText");
+      const spinner = document.getElementById("loadingSpinner");
+      const reportContainer = document.getElementById("report-container");
+      const reportBox = document.getElementById("reportBox");
+
+      // UI Loading State
+      submitBtn.disabled = true;
+      btnText.innerText = "Agents are researching (this may take a minute)...";
+      spinner.style.display = "block";
+      queryInput.disabled = true;
+      reportContainer.style.display = "none";
+      reportBox.innerHTML = "";
+
+      try {
+        const response = await fetch("/api/research", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ query: queryText })
+        });
+
+        const data = await response.json();
+
+        // Render Report Phase
+        if(data && data.report) {
+          reportBox.innerHTML = marked.parse(data.report);
+          // Show report with a subtle fade-in
+          reportContainer.style.display = "block";
+          reportContainer.style.opacity = "0";
+          setTimeout(() => {
+            reportContainer.style.transition = "opacity 0.5s ease";
+            reportContainer.style.opacity = "1";
+          }, 50);
+        } else {
+          reportBox.innerHTML = "<p style='color:#ef4444;'>No report was returned. Check terminal for errors.</p>";
+          reportContainer.style.display = "block";
+        }
+
+      } catch (error) {
+        console.error("Error fetching research data:", error);
+        reportBox.innerHTML = `<p style='color:#ef4444;'>An error occurred communicating with the server: ${error}</p>`;
+        reportContainer.style.display = "block";
+      } finally {
+        // Reset UI State
+        submitBtn.disabled = false;
+        btnText.innerText = "Execute Research Pipeline";
+        spinner.style.display = "none";
+        queryInput.disabled = false;
+      }
+    }
+
+    // Enable 'Enter' key submission
+    document.getElementById("searchQuery").addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        submitQuery();
+      }
+    });
+  </script>
+</body>
+</html>
